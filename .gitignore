@@ -1,0 +1,46 @@
+# --- Arduino / arduino-cli ---
+build/
+*.hex
+*.elf
+*.eep
+*.bin
+*.lst
+*.map
+*.o
+*.a
+*.d
+sketch.yaml.local
+
+# --- PlatformIO ---
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# --- Редакторы / IDE ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- ОС ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Claude Code ---
+.claude/
+
+# --- Локальные настройки и секреты ---
+.env
+.env.*
+*.local
+
+# --- Будущее приложение (общие артефакты сборки) ---
+node_modules/
+dist/
+out/
+bin/
+obj/
+*.apk
+*.aab
+*.log
