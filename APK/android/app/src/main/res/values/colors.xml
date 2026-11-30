@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches AppColors.dark.background so there is no flash on start. -->
+    <color name="app_background">#0D111C</color>
+	<color name="ic_launcher_background">#1F5EFF</color>
+</resources>

@@ -1,0 +1,328 @@
+{
+  "@@locale": "en",
+  "appName": "PillDispenser",
+  "tagline": "Care that never forgets",
+  "skip": "Skip",
+  "next": "Next",
+  "later": "Later",
+  "save": "Save",
+  "cancel": "Cancel",
+  "edit": "Edit",
+  "reset": "Reset",
+  "reload": "Reload",
+  "loading": "Loading…",
+  "enabled": "Enabled",
+  "onb1Title": "Peace of mind, every day",
+  "onb1Body": "Your medication routine, handled. Stay focused on living well while we take care of the rest.",
+  "onb2Title": "Never miss a dose",
+  "onb2Body": "Gentle reminders at just the right moment, and the right dose ready when you are.",
+  "onb3Title": "Healthier habits, made simple",
+  "onb3Body": "See your progress at a glance and build a routine that sticks. Let's get started.",
+  "connectDevice": "Connect device",
+  "getStarted": "Get started",
+  "markTakenTitle": "Did you take it?",
+  "markTakenBody": "Mark this dose of {name} as taken.",
+  "@markTakenBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "markTaken": "Mark as taken",
+  "markedTaken": "Marked as taken",
+  "addFirstMedicine": "Add your first medicine",
+  "addMedicine": "Add medicine",
+  "bluetoothOff": "Bluetooth is off. Turn it on to find your dispenser.",
+  "turnOn": "Turn on",
+  "noScheduleYet": "No schedule yet",
+  "addReminderFor": "When should {name} be taken?",
+  "@addReminderFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "Home",
+  "navMeds": "Medicines",
+  "navSchedule": "Schedule",
+  "navHistory": "History",
+  "navDevice": "Device",
+  "connectTitle": "Connect dispenser",
+  "connectHint": "Turn on your dispenser and pick it from the list. If you don't see it, pair it in your phone's Bluetooth settings first.",
+  "permissionDenied": "Bluetooth permission is needed to find the dispenser.",
+  "openSettings": "Settings",
+  "devicesFound": "Devices",
+  "noDevices": "Nothing found. Make sure the dispenser is on and Bluetooth is enabled.",
+  "classicPaired": "Classic, paired",
+  "pairHint": "Default PIN for HC-05/HC-06 is 1234 or 0000.",
+  "connectedTo": "Connected to {name}",
+  "@connectedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectFailed": "Could not connect to {name}. Make sure the dispenser is on and nearby.",
+  "@connectFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connected": "Connected",
+  "connecting": "Connecting",
+  "disconnected": "Offline",
+  "noDevice": "No dispenser",
+  "tapToConnect": "Tap to connect",
+  "nextDose": "Next dose",
+  "noDosesToday": "No doses scheduled for today.",
+  "allDoneToday": "All done for today.",
+  "todaysDoses": "Today",
+  "addFirstReminder": "Add your first reminder",
+  "upcoming": "Upcoming",
+  "compartment": "Compartment {slot}",
+  "@compartment": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "compartmentLabel": "Compartment",
+  "pillsCount": "{count, plural, =1{1 pill} other{{count} pills}}",
+  "@pillsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pillsFromSlot": "{count, plural, =1{1 pill} other{{count} pills}} from compartment {slot}",
+  "@pillsFromSlot": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "medsTitle": "Medicines",
+  "medsHint": "What is loaded in each compartment. The pill count goes down with every dispensed pill.",
+  "notSet": "Not set",
+  "pillsLeft": "left",
+  "lowStock": "Refill soon",
+  "medName": "Name",
+  "medDosage": "Dosage",
+  "medColor": "Color",
+  "pillsInCompartment": "Pills in compartment",
+  "refillPlus": "+{n}",
+  "@refillPlus": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleTitle": "Schedule",
+  "scheduleHint": "The app sends reminders to the dispenser, so keep the phone near it with the app running.",
+  "noReminders": "No reminders yet",
+  "noRemindersHint": "Add a time, the days and how many pills to give.",
+  "newReminder": "New reminder",
+  "editReminder": "Edit reminder",
+  "time": "Time",
+  "days": "Days",
+  "pillsPerDose": "Pills per dose",
+  "pickADay": "Pick at least one day",
+  "everyDay": "Every day",
+  "weekdays": "Weekdays",
+  "weekends": "Weekends",
+  "historyTitle": "History",
+  "week": "7 days",
+  "month": "30 days",
+  "adherence": "Adherence",
+  "events": "Events",
+  "noEvents": "No events yet.",
+  "statusTaken": "Taken",
+  "statusMissed": "Missed",
+  "statusError": "Error",
+  "statusManual": "Manual",
+  "statusOffline": "Offline",
+  "statusPending": "Waiting",
+  "statusSkipped": "Skipped",
+  "deviceTitle": "Dispenser",
+  "firmware": "Firmware",
+  "battery": "Battery",
+  "state": "State",
+  "sensor": "Sensor",
+  "settings": "Settings",
+  "unsaved": "Unsaved",
+  "changeDevice": "Change",
+  "disconnect": "Disconnect",
+  "reconnect": "Reconnect",
+  "manualDispense": "Manual dispense",
+  "dispense": "Dispense",
+  "dispenseConfirmTitle": "Dispense now?",
+  "dispenseConfirmBody": "The dispenser will drop {count, plural, =1{1 pill} other{{count} pills}} from compartment {slot}.",
+  "@dispenseConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyStop": "Emergency stop",
+  "cancelReminder": "Cancel reminder",
+  "testBeep": "Test beep",
+  "tools": "Tools",
+  "calibration": "Servo calibration",
+  "calibrationHint": "Set angles so exactly one pill drops",
+  "deviceSettings": "Device settings",
+  "deviceSettingsHint": "Timing, sensor, button mode",
+  "console": "Console",
+  "consoleHint": "Send raw commands",
+  "consoleInput": "Command, e.g. STATUS",
+  "notConnected": "Dispenser is not connected",
+  "cmdOk": "{command}: OK",
+  "@cmdOk": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "cmdErr": "{command}: {message}",
+  "@cmdErr": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "cmdFailed": "{command} failed: {error}",
+  "@cmdFailed": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "currentAngle": "Current angle",
+  "calRestTitle": "Rest position",
+  "calRestBody": "Move the servo to rest. If the mechanism is not closed there, nudge it and save the rest angle.",
+  "calGoRest": "Go to rest",
+  "calSetRest": "Save as rest",
+  "calATitle": "Angle for compartment A",
+  "calABody": "Load pills into A. Move towards A in small steps until exactly one pill drops.",
+  "calSetA": "Save as angle A",
+  "calBTitle": "Angle for compartment B",
+  "calBBody": "Load pills into B. Move the other way in small steps until exactly one pill drops.",
+  "calSetB": "Save as angle B",
+  "calTestTitle": "Test",
+  "calTestBody": "Dispense five of each. Exactly five should drop.",
+  "calTuneTips": "Sometimes nothing drops: raise Hold, move the angle 2–3° further.\nTwo drop: move the angle closer to rest, raise Speed.\nThe second pill fails: raise Pause.\nServo hums at the end: back off 2–3°.",
+  "calSaveTitle": "Save",
+  "calSaveBody": "Write the settings to the dispenser's memory, otherwise they are lost on power off.",
+  "calSaved": "Calibration saved",
+  "saveToDevice": "Save to dispenser",
+  "timing": "Timing",
+  "angles": "Angles",
+  "behaviour": "Behaviour",
+  "setHold": "Hold at drop angle",
+  "setPause": "Pause between pills",
+  "setSpeed": "Servo speed (higher is slower)",
+  "setTimeout": "Missed after",
+  "setRest": "Rest angle",
+  "setA": "Angle A",
+  "setB": "Angle B",
+  "setVerify": "Check with sensor",
+  "setVerifyHint": "Retry once if the sensor sees no pill, then report an error",
+  "setButton": "Button dispenses any time",
+  "setButtonHint": "Off: the button only confirms reminders (recommended)",
+  "outOfRange": "{key} must be {min}–{max}",
+  "@outOfRange": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSaved": "Settings saved",
+  "factoryReset": "Factory reset",
+  "factoryResetBody": "Restore default angles and timing on the dispenser? Calibration will be lost after saving.",
+  "appSettings": "Settings",
+  "general": "General",
+  "notifications": "Notifications",
+  "theme": "Theme",
+  "themeDarkOnly": "Light theme is coming later",
+  "dark": "Dark",
+  "bleUuids": "BLE module UUIDs",
+  "bleUuidsHint": "Most HM-10 style modules use FFE0 / FFE1. Change only if your module differs.",
+  "bleService": "Service",
+  "bleChar": "Characteristic",
+  "forgetDevice": "Forget dispenser",
+  "deviceForgotten": "Dispenser forgotten",
+  "disclaimer": "Student prototype, not a certified medical device.",
+  "notifyTimeTitle": "Time for your medicine",
+  "notifyTimeBody": "{name}: {count, plural, =1{1 pill} other{{count} pills}}. Press the button on the dispenser.",
+  "@notifyTimeBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyOfflineTitle": "Dispenser offline",
+  "notifyOfflineBody": "Could not send the reminder for {name}. Take your dose manually.",
+  "@notifyOfflineBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyMissedTitle": "Dose missed",
+  "notifyMissedBody": "The reminder for compartment {slot} was not confirmed.",
+  "@notifyMissedBody": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyErrorTitle": "Dispenser error",
+  "notifyErrorBody": "{code} in compartment {slot}. Check the pills.",
+  "@notifyErrorBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  }
+}
