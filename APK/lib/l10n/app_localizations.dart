@@ -214,6 +214,48 @@ abstract class AppLocalizations {
   /// **'Get started'**
   String get getStarted;
 
+  /// No description provided for @bgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are on'**
+  String get bgTitle;
+
+  /// No description provided for @bgNextToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name} at {time}'**
+  String bgNextToday(String name, String time);
+
+  /// No description provided for @bgNextLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name} on {day} at {time}'**
+  String bgNextLater(String day, String name, String time);
+
+  /// No description provided for @reliableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable reminders'**
+  String get reliableTitle;
+
+  /// No description provided for @reliableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Let PillDispenser run in the background so reminders reach your dispenser on time, even when the app is closed.'**
+  String get reliableBody;
+
+  /// No description provided for @reliableOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Background reminders are allowed'**
+  String get reliableOk;
+
+  /// No description provided for @allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allow;
+
   /// No description provided for @markTakenTitle.
   ///
   /// In en, this message translates to:
@@ -519,12 +561,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule'**
   String get scheduleTitle;
-
-  /// No description provided for @scheduleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The app sends reminders to the dispenser, so keep the phone near it with the app running.'**
-  String get scheduleHint;
 
   /// No description provided for @noReminders.
   ///

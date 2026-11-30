@@ -32,4 +32,21 @@ void main() {
     expect(adherence([log('taken'), log('missed'), log('pending'), log('manual', scheduleId: null)]), 0.5);
     expect(adherence([log('manual', scheduleId: null)]), isNull);
   });
+
+  test('nextDue picks the earliest upcoming time', () {
+    final s1 = sched(minute: 9 * 60);
+    final s2 = Schedule(id: 2, slot: 'B', minuteOfDay: 8 * 60, weekdays: 0x7F, count: 1, enabled: true);
+    // Monday 08:30 -> today 09:00
+    expect(ReminderService.nextDue([s1, s2], DateTime(2026, 11, 30, 8, 30)), DateTime(2026, 11, 30, 9));
+    // Monday 09:00 exactly -> not "after now", so tomorrow 08:00
+    expect(ReminderService.nextDue([s1, s2], monday9), DateTime(2026, 12, 1, 8));
+  });
+
+  test('nextDue respects weekdays and disabled schedules', () {
+    final sundayOnly = sched(weekdays: 0x40);
+    expect(ReminderService.nextDue([sundayOnly], monday9), DateTime(2026, 12, 6, 9));
+    final off = Schedule(id: 3, slot: 'A', minuteOfDay: 600, weekdays: 0x7F, count: 1, enabled: false);
+    expect(ReminderService.nextDue([off], monday9), isNull);
+    expect(ReminderService.nextDue([sched(weekdays: 0)], monday9), isNull);
+  });
 }

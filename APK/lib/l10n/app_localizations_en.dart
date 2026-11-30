@@ -73,6 +73,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getStarted => 'Get started';
 
   @override
+  String get bgTitle => 'Reminders are on';
+
+  @override
+  String bgNextToday(String name, String time) {
+    return 'Next: $name at $time';
+  }
+
+  @override
+  String bgNextLater(String day, String name, String time) {
+    return 'Next: $name on $day at $time';
+  }
+
+  @override
+  String get reliableTitle => 'Reliable reminders';
+
+  @override
+  String get reliableBody =>
+      'Let PillDispenser run in the background so reminders reach your dispenser on time, even when the app is closed.';
+
+  @override
+  String get reliableOk => 'Background reminders are allowed';
+
+  @override
+  String get allow => 'Allow';
+
+  @override
   String get markTakenTitle => 'Did you take it?';
 
   @override
@@ -257,10 +283,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleTitle => 'Schedule';
-
-  @override
-  String get scheduleHint =>
-      'The app sends reminders to the dispenser, so keep the phone near it with the app running.';
 
   @override
   String get noReminders => 'No reminders yet';

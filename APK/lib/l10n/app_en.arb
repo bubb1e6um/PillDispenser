@@ -20,6 +20,36 @@
   "onb3Body": "See your progress at a glance and build a routine that sticks. Let's get started.",
   "connectDevice": "Connect device",
   "getStarted": "Get started",
+  "bgTitle": "Reminders are on",
+  "bgNextToday": "Next: {name} at {time}",
+  "@bgNextToday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "bgNextLater": "Next: {name} on {day} at {time}",
+  "@bgNextLater": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reliableTitle": "Reliable reminders",
+  "reliableBody": "Let PillDispenser run in the background so reminders reach your dispenser on time, even when the app is closed.",
+  "reliableOk": "Background reminders are allowed",
+  "allow": "Allow",
   "markTakenTitle": "Did you take it?",
   "markTakenBody": "Mark this dose of {name} as taken.",
   "@markTakenBody": {
@@ -130,7 +160,6 @@
     }
   },
   "scheduleTitle": "Schedule",
-  "scheduleHint": "The app sends reminders to the dispenser, so keep the phone near it with the app running.",
   "noReminders": "No reminders yet",
   "noRemindersHint": "Add a time, the days and how many pills to give.",
   "newReminder": "New reminder",

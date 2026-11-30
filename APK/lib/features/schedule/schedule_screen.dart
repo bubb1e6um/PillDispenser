@@ -7,6 +7,7 @@ import '../../core/db/database.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets.dart';
+import 'reliable_reminders_card.dart';
 
 String weekdaysLabel(BuildContext context, int mask) {
   final l = context.l10n;
@@ -53,8 +54,7 @@ class ScheduleScreen extends ConsumerWidget {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
               children: [
-                Text(l.scheduleHint, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.4)),
-                const SizedBox(height: 12),
+                const ReliableRemindersCard(),
                 for (final s in schedules)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
