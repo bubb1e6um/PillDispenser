@@ -95,11 +95,13 @@ void onButton(bool longPress) {
   both.println(longPress ? F("EVT BUTTON LONG") : F("EVT BUTTON SHORT"));
 
   if (remindActive()) {
-    // Подтверждение напоминания: выдаём всё, что ждало.
-    uint8_t a = remind[CH_A], b = remind[CH_B];
-    clearReminders();
-    if (a) dispenser.request(CH_A, a);
-    if (b) dispenser.request(CH_B, b);
+    // Подтверждение напоминания: выдаём всё, что ждало. Если очередь занята
+    // и доза не поместилась, напоминание по ней остаётся — доза не теряется.
+    for (uint8_t ch = CH_A; ch <= CH_B; ch++) {
+      if (remind[ch] && dispenser.request(ch, remind[ch])) remind[ch] = 0;
+    }
+    if (remindActive()) soundPlay(SND_DENY);
+    else soundStop();
     return;
   }
   if (settings.buttonMode == 1) {
@@ -110,8 +112,17 @@ void onButton(bool longPress) {
   soundPlay(SND_DENY);  // выдавать нечего
 }
 
+bool buttonDown = false;  // кнопка сейчас нажата (после антидребезга)
+
+// Светодиод: горит, пока кнопка нажата; мигает, пока активно напоминание.
+void updateLed() {
+  bool on = buttonDown || (remindActive() && (millis() / 250) % 2);
+  digitalWrite(PIN_LED, on ? HIGH : LOW);
+}
+
 void updateButton() {
-  static bool raw = false, down = false, longFired = false;
+  static bool raw = false, longFired = false;
+  bool &down = buttonDown;
   static uint32_t changedAt = 0, downAt = 0;
 
   uint32_t now = millis();
@@ -228,7 +239,8 @@ void cmdMove() {
   long v;
   if (!parseNumber(tok, v)) return replyErr(F("BAD_ARG angle 0..180 or +n/-n"));
   // Знак в начале означает сдвиг относительно текущего угла.
-  if (tok[0] == '+' || tok[0] == '-') v += dispenser.angle();
+  // Считаем от цели, а не от текущего шага: несколько MOVE подряд складываются точно.
+  if (tok[0] == '+' || tok[0] == '-') v += dispenser.aim();
   if (v < 0 || v > 180) return replyErr(F("BAD_ARG angle 0..180"));
   if (!dispenser.manualMove((int)v)) return replyErr(F("BUSY"));
   out->print(F("OK ANGLE "));
@@ -247,7 +259,7 @@ void cmdSet() {
   bool isRest = !strcmp(name, "REST");
   int ch = parseChannel(name);
   if (isRest || ch >= 0) {
-    if (!hasValue) v = dispenser.angle();  // «запомнить, где серво стоит сейчас»
+    if (!hasValue) v = dispenser.aim();  // «запомнить, где серво стоит сейчас»
     if (v < 0 || v > 180) return replyErr(F("BAD_ARG angle 0..180"));
     if (isRest) settings.rest = v;
     else settings.drop[ch] = v;
@@ -383,6 +395,9 @@ LineReader btReader;
 
 void setup() {
   pinMode(PIN_BUTTON, INPUT_PULLUP);
+  pinMode(PIN_LED, OUTPUT);
+  // Подтяжка на RX: без USB-адаптера вход не висит в воздухе и не ловит мусор.
+  pinMode(PIN_USB_RX, INPUT_PULLUP);
   Serial.begin(USB_BAUD);
 #if USE_BLUETOOTH
   bt.begin(BT_BAUD);
@@ -405,6 +420,7 @@ void loop() {
   btReader.feed(bt, bt);
 #endif
   updateButton();
+  updateLed();
   dispenser.update();
   updateReminders();
   soundUpdate();

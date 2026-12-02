@@ -21,6 +21,8 @@ class Dispenser {
 
   bool busy() const { return state_ != IDLE; }
   int angle() const { return cur_; }
+  // Угол, в который серво придёт после ручного MOVE (вне выдачи — цель, а не текущий шаг).
+  int aim() const { return state_ == IDLE ? target_ : cur_; }
   uint8_t queued(uint8_t ch) const { return queue_[ch]; }
   const __FlashStringHelper *stateName() const;
 

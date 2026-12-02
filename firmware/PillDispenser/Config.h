@@ -6,8 +6,10 @@
 #define FW_VERSION "0.1.0"
 
 // ---------- Пины ----------
-const uint8_t PIN_BUTTON = 2;   // кнопка на GND, внутренняя подтяжка
-const uint8_t PIN_IR     = 4;   // TCRT5000, выход DO
+const uint8_t PIN_USB_RX = 0;   // аппаратный UART (FTDI / USB)
+const uint8_t PIN_BUTTON = 2;  // кнопка на GND, внутренняя подтяжка
+const uint8_t PIN_LED    = 3;   // светодиод-индикатор: анод на пин, катод через резистор на GND
+const uint8_t PIN_IR     = 4;  // TCRT5000, выход DO
 const uint8_t PIN_SPEAKER = 5;  // вход усилителя PAM8302 (через 1 мкФ + 4.7 кОм)
 const uint8_t PIN_AMP_SD = 7;   // PAM8302 SD: HIGH = усилитель включён
 const uint8_t PIN_SERVO  = 9;   // сигнал SG90 (с подтяжкой 10 кОм к GND)
